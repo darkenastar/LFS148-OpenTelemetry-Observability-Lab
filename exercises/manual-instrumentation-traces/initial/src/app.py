@@ -1,15 +1,19 @@
-# pyright: reportMissingTypeStubs=false, reportUnknownParameterType=false, reportMissingParameterType=false, reportUnknownArgumentType=false, reportUnknownMemberType=false, reportAttributeAccessIssue=false
+# pyright: reportMissingTypeStubs=false, reportUnknownParameterType=false, reportMissingParameterType=false, reportUnknownArgumentType=false
 
 import time
 
 import requests
 from client import ChaosClient, FakerClient
-from flask import Flask, make_response
+from flask import Flask, make_response, request
+from trace_utils import create_tracer
 
 # global variables
 app = Flask(__name__)
+tracer = create_tracer("app.py", "0.1")
+
 
 @app.route("/users", methods=["GET"])
+@tracer.start_as_current_span("users")
 def get_user():
     user, status = db.get_user(123)
     data = {}
@@ -19,6 +23,7 @@ def get_user():
     return response
 
 
+@tracer.start_as_current_span("do_stuff")
 def do_stuff():
     time.sleep(0.1)
     url = "http://localhost:6000/"
@@ -27,6 +32,7 @@ def do_stuff():
 
 
 @app.route("/")
+@tracer.start_as_current_span("index")
 def index():
     do_stuff()
     current_time = time.strftime("%a, %d %b %Y %H:%M:%S", time.gmtime())

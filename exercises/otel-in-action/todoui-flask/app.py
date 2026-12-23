@@ -15,18 +15,37 @@ app.config['BACKEND_URL'] = os.getenv('BACKEND_URL', app.config['BACKEND_URL'])
 
 @app.route('/')
 def index():
-
+    # The list page used to read the backend and only set `todos` on HTTP 200.
+    # Any other status — or a backend that is not running — raised before the
+    # template rendered, so the browser showed a Flask stack trace instead of
+    # the failure. This route now always renders, and reports what happened.
     backend_url = app.config['BACKEND_URL']
-    response = requests.get(backend_url)
-    
-    logging.info("GET %s/todos/",backend_url)
-    if response.status_code == 200:
-        # Print out the response content
-        # print(response.text)
-        logging.info("Response: %s", response.text)        
-        todos = response.json()
-        
-    return render_template('index.html', todos=todos)
+    todos = []
+    error = None
+
+    try:
+        response = requests.get(backend_url, timeout=3)
+    except requests.RequestException:
+        logging.exception("GET %s failed", backend_url)
+        error = "The todo service is unreachable. Start the backend, then refresh."
+        return render_template('index.html', todos=todos, error=error)
+
+    logging.info("GET %s -> %s", backend_url, response.status_code)
+    if response.status_code != 200:
+        logging.warning("Backend error %s: %s", response.status_code, response.text)
+        error = f"The todo service returned HTTP {response.status_code}."
+        return render_template('index.html', todos=todos, error=error)
+
+    try:
+        parsed = response.json()
+        if not isinstance(parsed, list):
+            raise ValueError("todo list was not a JSON array")
+        todos = parsed
+    except ValueError:
+        logging.exception("GET %s returned a body the page could not read", backend_url)
+        error = "The todo service returned a response the page could not read."
+
+    return render_template('index.html', todos=todos, error=error)
 
 @app.route('/add', methods=['POST'])
 def add():

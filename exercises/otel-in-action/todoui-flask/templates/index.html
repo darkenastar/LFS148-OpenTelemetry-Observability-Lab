@@ -14,6 +14,12 @@
         <h1>Most beautiful of all Python Todo Lists</h1>
     </header>
 
+    {% if error %}
+    <div class="w3-panel w3-pale-red w3-leftbar w3-border-red" role="alert">
+        <p>{{ error }}</p>
+    </div>
+    {% endif %}
+
     <h2>Add a ToDo</h2>
 
     <div>
@@ -37,7 +43,11 @@
         </table>
     </div>
 
-    {% if todos %}
+    {% if error %}
+
+    <p>The list is hidden until the todo service responds with a JSON array.</p>
+
+    {% elif todos %}
 
     <table class="w3-table-all w3-hoverable">
         <tr class="w3-teal">
