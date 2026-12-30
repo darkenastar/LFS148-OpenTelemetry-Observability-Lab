@@ -91,7 +91,7 @@ Live `up` query confirming the OpenTelemetry Collector target (`otelcol:8888`) i
 
 ![Prometheus up query returning 1 for job otel-collector](docs/evidence/prometheus-up.png)
 
-The Docker deployment, Jaeger trace search (20 traces), Prometheus `up` query (`1`), Flask test suite (4/4 passing), and Collector pipeline (traces, metrics, and enriched logs) were verified during the lab. **This repository does not include personal screenshots of those results**; the PNGs in `assets/` are setup screenshots from the upstream LFS148 course materials, not evidence of my own runs. Test coverage for the Flask fix is reproducible via `test_app.py`, and the Collector configuration can be exercised with `docker compose up` in `exercises/collector/initial/`.
+The Docker deployment, Jaeger trace search (20 traces), Prometheus up query (1), Flask test suite (4/4 passing), and Collector pipeline (traces, metrics, and enriched logs) were verified during the lab. Personal verification screenshots for Jaeger and Prometheus are stored in docs/evidence/ (shown above); the PNGs in assets/ are setup screenshots from the upstream LFS148 course materials, not evidence of my own runs. Test coverage for the Flask fix is reproducible via test_app.py, and the Collector configuration can be exercised with docker compose up in exercises/collector/initial/.   
 
 ## Attribution
 
