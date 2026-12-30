@@ -116,8 +116,7 @@ This repository retains the upstream course license: [CC BY-NC 4.0 (Attribution-
 - Jaeger trace inspection and Prometheus target verification
 
 **Future Enhancements**
-
+- Add recorded output or a screenshot for the Flask test-suite and Collector pipeline results (Jaeger and Prometheus screenshots are already included in docs/evidence/).
 - Extend the Collector pipeline with filtering, sampling, or redaction processors and additional exporters.
 - Add a repeatable verification script or CI check for the Flask test suite and Collector configuration.
-- Add personal screenshots or recorded output for the Jaeger, Prometheus, and test-suite results.
 - Build dashboards or alerts in Prometheus/Grafana for the instrumented services.
