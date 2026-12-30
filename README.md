@@ -81,6 +81,15 @@ Configured `exercises/collector/initial/otel-collector-config.yml` and switched 
 | Portfolio documentation | `README.md` |
 
 ## Evidence and Verification
+### Distributed Tracing (Jaeger)
+End-to-end trace across `todoui-flask` and `todobackend-springboot` (2 services, depth 6, 10 spans, 8.55ms total duration), including database calls and template rendering:
+
+![Jaeger distributed trace timeline showing todoui-flask calling todobackend-springboot](docs/evidence/jaeger-trace-detail.png)
+
+### Metrics Scraping (Prometheus)
+Live `up` query confirming the OpenTelemetry Collector target (`otelcol:8888`) is healthy and scraped:
+
+![Prometheus up query returning 1 for job otel-collector](docs/evidence/prometheus-up.png)
 
 The Docker deployment, Jaeger trace search (20 traces), Prometheus `up` query (`1`), Flask test suite (4/4 passing), and Collector pipeline (traces, metrics, and enriched logs) were verified during the lab. **This repository does not include personal screenshots of those results**; the PNGs in `assets/` are setup screenshots from the upstream LFS148 course materials, not evidence of my own runs. Test coverage for the Flask fix is reproducible via `test_app.py`, and the Collector configuration can be exercised with `docker compose up` in `exercises/collector/initial/`.
 
